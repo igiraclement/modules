@@ -1,0 +1,93 @@
+{
+    "ont - bam": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.hdf:md5,69f66bdb29321bb5f34189eac8e25574"
+                    ]
+                ],
+                "1": [
+                    [
+                        "MEDAKA_INFERENCE",
+                        "medaka",
+                        "2.3.0"
+                    ]
+                ],
+                "hdf": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.hdf:md5,69f66bdb29321bb5f34189eac8e25574"
+                    ]
+                ],
+                "versions_medaka": [
+                    [
+                        "MEDAKA_INFERENCE",
+                        "medaka",
+                        "2.3.0"
+                    ]
+                ]
+            },
+            {
+                "versions_medaka": [
+                    [
+                        "MEDAKA_INFERENCE",
+                        "medaka",
+                        "2.3.0"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-26T13:11:35.604780459",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "ont - bam - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.hdf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "MEDAKA_INFERENCE",
+                        "medaka",
+                        "2.3.0"
+                    ]
+                ],
+                "hdf": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.hdf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_medaka": [
+                    [
+                        "MEDAKA_INFERENCE",
+                        "medaka",
+                        "2.3.0"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-26T13:12:00.895323437",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

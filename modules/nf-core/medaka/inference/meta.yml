@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: medaka_inference
+description: Generate neural-network inference features from Oxford Nanopore sequencing alignments
+keywords:
+  - nanopore
+  - ont
+  - medaka
+  - inference
+  - variant-calling
+  - consensus
+tools:
+  - medaka:
+      description: Neural network sequence analysis for Oxford Nanopore sequencing data.
+      homepage: https://github.com/nanoporetech/medaka
+      documentation: https://github.com/nanoporetech/medaka
+      tool_dev_url: https://github.com/nanoporetech/medaka
+      licence:
+        - Mozilla Public License 2.0
+      identifier: biotools:medaka
+
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing sample information
+        pattern: id
+    - bam:
+        type: file
+        description: Coordinate-sorted BAM file containing Oxford Nanopore sequencing reads aligned to a reference.
+        pattern: "*.bam"
+        ontologies:
+          - edam: http://edamontology.org/format_2572
+    - bai:
+        type: file
+        description: Index file associated with the coordinate-sorted BAM. BAI and CSI indices are supported.
+        pattern: "*.{bai,csi}"
+        ontologies: []
+
+output:
+  hdf:
+    - - meta:
+          type: map
+          description: Groovy Map containing sample information
+          pattern: id
+      - "${task.ext.prefix ?: meta.id}.hdf":
+          type: file
+          description: HDF5 file containing Medaka neural-network inference features.
+          pattern: "*.hdf"
+          ontologies:
+            - edam: http://edamontology.org/format_3873
+  versions_medaka:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - medaka:
+          type: string
+          description: The name of the tool
+      - medaka --version 2>&1 | sed "s/medaka //g":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - medaka:
+          type: string
+          description: The name of the tool
+      - medaka --version 2>&1 | sed "s/medaka //g":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@igiraclement"
+maintainers:
+  - "@igiraclement"
+containers:
+  docker:
+    linux/arm64:
+      name: community.wave.seqera.io/library/medaka:2.3.0--ec07e41769a6f9a2
+      build_id: bd-ec07e41769a6f9a2_23
+      scan_id: sc-eff2b8a49221f08c_2
+    linux/amd64:
+      name: community.wave.seqera.io/library/medaka:2.3.0--b0a1b5ed4c538c1d
+      build_id: bd-b0a1b5ed4c538c1d_23
+      scan_id: sc-68787b2b6e12c5e7_2
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/medaka:2.3.0--9453d2c0a8483440
+      build_id: bd-9453d2c0a8483440_23
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/32/3276fa13527a5818c3a441e2df06b6243de41384e1709470973a787262a9c741/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/medaka/inference/.conda-lock/linux_amd64-bd-b0a1b5ed4c538c1d_23.txt
+    linux/arm64:
+      lock_file: modules/nf-core/medaka/inference/.conda-lock/linux_arm64-bd-ec07e41769a6f9a2_23.txt
